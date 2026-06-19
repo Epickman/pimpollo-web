@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pim Pollo - Pollos y Productos Frescos | La Plata</title>
+  <meta name="description" content="Pim Pollo - 23 Años Juntos. Productos originales de pollo, frescos y de la mejor calidad. +29 sucursales en La Plata, Berisso, Ensenada, Quilmes.">
+  <link rel="icon" type="image/png" href="images/logoP.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo">
+        <img src="images/logo.png" alt="Pim Pollo" class="logo-img">
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#hero" class="nav-link active">Inicio</a>
+        <a href="#nosotros" class="nav-link">Nosotros</a>
+        <a href="#productos" class="nav-link">Productos</a>
+        <a href="#sucursales" class="nav-link">Sucursales</a>
+        <a href="#recetas" class="nav-link">Recetas</a>
+        <a href="#ayuda" class="nav-link">Ayuda Social</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+        <a href="#tarjeta" class="nav-link nav-link--highlight">Tarjeta +70</a>
+      </nav>
+      <div class="header-social">
+        <a href="https://es-la.facebook.com/pimpolloweb/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/pimpolloweb/?hl=es-la" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== HERO / CAROUSEL ========== -->
+  <section class="hero" id="hero">
+    <div class="carousel" id="carousel">
+      <div class="slide active">
+        <div class="slide-bg" style="background-image:url('images/horario.jpeg')"></div>
+        <div class="slide-overlay"></div>
+        <div class="container slide-inner">
+          <span class="slide-badge">Desde 2003</span>
+          <h2 class="slide-title">23 Años Juntos</h2>
+          <p class="slide-tagline">Con la calidad de siempre</p>
+          <p class="slide-desc">Productos originales de pollo, frescos y de la mejor calidad para toda tu familia</p>
+          <a href="#productos" class="btn btn-primary">Ver Productos</a>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-bg slide-bg--red"></div>
+        <div class="slide-overlay"></div>
+        <div class="container slide-inner">
+          <span class="slide-flag">Oferta de la semana</span>
+          <h2 class="slide-title">Milanesas de Pechuga</h2>
+          <div class="slide-price"><span class="s-old">$4.500</span><span class="s-new">$3.490</span><span class="s-unit">/kg</span></div>
+          <p class="slide-desc">Milanesas de pechuga de pollo frescas, elaboradas artesanalmente todos los dias</p>
+          <a href="#productos" class="btn btn-primary">Aprovecha la oferta</a>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-bg slide-bg--blue"></div>
+        <div class="slide-overlay"></div>
+        <div class="container slide-inner">
+          <span class="slide-flag slide-flag--hot">2x1</span>
+          <h2 class="slide-title">Nuggets de Pollo</h2>
+          <div class="slide-price"><span class="s-new">Llevas 2 pagas 1</span></div>
+          <p class="slide-desc">Nuggets de pollo crocantes, listos en minutos. Ideales para toda la familia</p>
+          <a href="#productos" class="btn btn-primary">Ver mas</a>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-bg slide-bg--green"></div>
+        <div class="slide-overlay"></div>
+        <div class="container slide-inner">
+          <span class="slide-flag slide-flag--combo">Combo Familiar</span>
+          <h2 class="slide-title">Arrollados + Medallones</h2>
+          <div class="slide-price"><span class="s-new">$5.990</span><span class="s-unit">el combo</span></div>
+          <p class="slide-desc">Arrollados de pollo rellenos + Medallones con espinaca y queso. El combo perfecto</p>
+          <a href="#productos" class="btn btn-primary">Pedilo ahora</a>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-bg slide-bg--gold"></div>
+        <div class="slide-overlay"></div>
+        <div class="container slide-inner">
+          <span class="slide-flag slide-flag--new">Nuevo</span>
+          <h2 class="slide-title">Linea Veggie</h2>
+          <p class="slide-tagline">Medallones y Nuggets 100% vegetales</p>
+          <p class="slide-desc">Garbanzos, Quinoa y Porotos Negros. Sin conservantes, 100% natural</p>
+          <a href="#productos" class="btn btn-primary">Descubrila</a>
+        </div>
+      </div>
+
+      <button class="car-arrow car-prev" id="carPrev" aria-label="Anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button class="car-arrow car-next" id="carNext" aria-label="Siguiente"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"/></svg></button>
+
+      <div class="car-dots" id="carDots">
+        <button class="cd active" data-s="0"></button>
+        <button class="cd" data-s="1"></button>
+        <button class="cd" data-s="2"></button>
+        <button class="cd" data-s="3"></button>
+        <button class="cd" data-s="4"></button>
+      </div>
+      <div class="car-progress"><div class="car-bar" id="carBar"></div></div>
+    </div>
+  </section>
+
+  <!-- ========== STATS BAR ========== -->
+  <section class="stats-bar">
+    <div class="container stats-inner">
+      <div class="stat">
+        <span class="stat-number">23</span>
+        <span class="stat-label">Años de experiencia</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">29+</span>
+        <span class="stat-label">Sucursales</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">70+</span>
+        <span class="stat-label">Productos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">11</span>
+        <span class="stat-label">Categorías</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NOSOTROS ========== -->
+  <section class="section" id="nosotros">
+    <div class="container">
+      <div class="section-header anim">
+        <span class="section-tag">Conócenos</span>
+        <h2 class="section-title">Nosotros</h2>
+      </div>
+      <div class="about-grid anim">
+        <div class="about-img">
+          <img src="images/FOTO.png" alt="Equipo Pim Pollo" loading="lazy">
+        </div>
+        <div class="about-content">
+          <div class="about-card">
+            <div class="about-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h3>Nuestra Historia</h3>
+              <p>Pim Pollo se inicia en el 2003 con su primera sucursal en la calle 511 y 10 de Ringuelet. Nos dedicamos a la venta de productos de granja y elaborados. Hoy contamos con una planta de producción que nos permite la entrega diaria de productos artesanales de calidad.</p>
+            </div>
+          </div>
+          <div class="about-card">
+            <div class="about-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <h3>Misión</h3>
+              <p>Proveer a nuestros clientes de la más alta calidad en todos nuestros productos y brindarles la mejor atención y servicio en cada una de nuestras sucursales.</p>
+            </div>
+          </div>
+          <div class="about-card">
+            <div class="about-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div>
+              <h3>Visión</h3>
+              <p>Crear negocios de venta de productos de granja y elaborados logrando generar fuentes de trabajo sustentables, y así ayudar activamente con alimentos a los comedores de niños de nuestra región.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCTOS DESTACADOS ========== -->
+  <section class="section section--alt" id="productos">
+    <div class="container">
+      <div class="section-header anim">
+        <span class="section-tag">Lo mejor de Pim Pollo</span>
+        <h2 class="section-title">Productos Destacados</h2>
+        <p class="section-desc">Elaboración propia, frescos todos los días</p>
+      </div>
+
+      <!-- Carousel de productos propios -->
+      <div class="featured-grid anim">
+        <article class="featured-card">
+          <div class="featured-img"><img src="images/hamburguesas.jpeg" alt="Hamburguesas" loading="lazy"></div>
+          <div class="featured-body">
+            <span class="badge">Producto Original</span>
+            <h3>Hamburguesas</h3>
+            <ul class="featured-list">
+              <li>Pollo 100%</li>
+              <li>Pollo, Espinaca y Queso</li>
+              <li>Pollo y Roquefort</li>
+            </ul>
+          </div>
+        </article>
+        <article class="featured-card">
+          <div class="featured-img"><img src="images/arrollados.jpeg" alt="Arrollados de Pollo" loading="lazy"></div>
+          <div class="featured-body">
+            <span class="badge">Producto Original</span>
+            <h3>Arrollados de Pollo</h3>
+            <ul class="featured-list">
+              <li>Jamón, Queso y Morrón</li>
+              <li>Panceta, Ciruela y Queso</li>
+              <li>Espinaca y Queso</li>
+              <li>Roquefort y Jamón</li>
+            </ul>
+          </div>
+        </article>
+        <article class="featured-card">
+          <div class="featured-img"><img src="images/medallones.jpeg" alt="Medallones" loading="lazy"></div>
+          <div class="featured-body">
+            <span class="badge">Producto Original</span>
+            <h3>Medallones</h3>
+            <ul class="featured-list">
+              <li>Pollo, Espinaca y Queso</li>
+              <li>Pollo, Jamón y Queso</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- Catálogo filtrable -->
+      <div class="catalog anim" id="catalogo">
+        <h3 class="catalog-heading">Catálogo Completo</h3>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="pollo">Pollo</button>
+          <button class="filter-btn" data-filter="cerdo">Cerdo</button>
+          <button class="filter-btn" data-filter="milanesas">Milanesas</button>
+          <button class="filter-btn" data-filter="pescado">Pescado</button>
+          <button class="filter-btn" data-filter="mariscos">Mariscos</button>
+          <button class="filter-btn" data-filter="propios">Productos Propios</button>
+          <button class="filter-btn" data-filter="precocidos">Precocidos</button>
+          <button class="filter-btn" data-filter="papas">Papas</button>
+          <button class="filter-btn" data-filter="verduras">Verduras</button>
+          <button class="filter-btn" data-filter="veggie">Veggie</button>
+          <button class="filter-btn" data-filter="quesos">Quesos</button>
+        </div>
+        <div class="catalog-grid" id="catalogGrid">
+          <!-- Pollo -->
+          <div class="catalog-item" data-cat="pollo"><img src="images/pollo/pollo.png" alt="Pollo" loading="lazy"><span>Pollo</span></div>
+          <div class="catalog-item" data-cat="pollo"><img src="images/pollo/pechuga.png" alt="Pechuga" loading="lazy"><span>Pechuga</span></div>
+          <div class="catalog-item" data-cat="pollo"><img src="images/pollo/suprema.png" alt="Suprema" loading="lazy"><span>Suprema</span></div>
+          <div class="catalog-item" data-cat="pollo"><img src="images/pollo/pataDeshuesada.png" alt="Pata y Muslo Deshuesada" loading="lazy"><span>Pata Deshuesada</span></div>
+          <div class="catalog-item" data-cat="pollo"><img src="images/pollo/pataMuslo.png" alt="Pata y Muslo" loading="lazy"><span>Pata y Muslo</span></div>
+          <div class="catalog-item" data-cat="pollo"><img src="images/pollo/alitas.png" alt="Alitas" loading="lazy"><span>Alitas</span></div>
+          <!-- Cerdo -->
+          <div class="catalog-item" data-cat="cerdo"><img src="images/cerdo/bife.png" alt="Bife" loading="lazy"><span>Bife</span></div>
+          <div class="catalog-item" data-cat="cerdo"><img src="images/cerdo/bifeDeshuesado.png" alt="Bife Deshuesado" loading="lazy"><span>Bife Deshuesado</span></div>
+          <div class="catalog-item" data-cat="cerdo"><img src="images/cerdo/bondiola.png" alt="Bondiola" loading="lazy"><span>Bondiola</span></div>
+          <div class="catalog-item" data-cat="cerdo"><img src="images/cerdo/lomito.png" alt="Lomito" loading="lazy"><span>Lomito</span></div>
+          <div class="catalog-item" data-cat="cerdo"><img src="images/cerdo/matambre.png" alt="Matambre" loading="lazy"><span>Matambre</span></div>
+          <div class="catalog-item" data-cat="cerdo"><img src="images/cerdo/pechito.png" alt="Pechito" loading="lazy"><span>Pechito</span></div>
+          <!-- Milanesas -->
+          <div class="catalog-item" data-cat="milanesas"><img src="images/milanesaPechuga.png" alt="Milanesas de Pechuga" loading="lazy"><span>Mil. de Pechuga</span></div>
+          <div class="catalog-item" data-cat="milanesas"><img src="images/milanesaPata.png" alt="Milanesas de Pata y Muslo" loading="lazy"><span>Mil. Pata y Muslo</span></div>
+          <div class="catalog-item" data-cat="milanesas"><img src="images/milanesaRellena.png" alt="Milanesas Rellenas" loading="lazy"><span>Mil. Rellenas</span></div>
+          <div class="catalog-item" data-cat="milanesas"><img src="images/milanesaCerdo.png" alt="Milanesas de Cerdo" loading="lazy"><span>Mil. de Cerdo</span></div>
+          <div class="catalog-item" data-cat="milanesas"><img src="images/milanesaMerluza.png" alt="Milanesas de Merluza" loading="lazy"><span>Mil. de Merluza</span></div>
+          <div class="catalog-item" data-cat="milanesas"><img src="images/congelados/milanesaCarne.png" alt="Milanesa de Carne" loading="lazy"><span>Mil. de Carne</span></div>
+          <div class="catalog-item" data-cat="milanesas"><img src="images/congelados/milanesaSemillas.png" alt="Milanesas Mix Semillas" loading="lazy"><span>Mil. Mix Semillas</span></div>
+          <div class="catalog-item" data-cat="milanesas"><img src="images/congelados/milanesaSoja.png" alt="Milanesas de Soja" loading="lazy"><span>Mil. de Soja</span></div>
+          <!-- Pescado -->
+          <div class="catalog-item" data-cat="pescado"><img src="images/merluzaFrescaMin.png" alt="Merluza Fresca" loading="lazy"><span>Merluza Fresca</span></div>
+          <div class="catalog-item" data-cat="pescado"><img src="images/salmon.png" alt="Salmón" loading="lazy"><span>Salmón</span></div>
+          <div class="catalog-item" data-cat="pescado"><img src="images/cazon.png" alt="Cazón" loading="lazy"><span>Cazón</span></div>
+          <!-- Mariscos -->
+          <div class="catalog-item" data-cat="mariscos"><img src="images/mariscos/aros_de_calamar.png" alt="Aros de Calamar" loading="lazy"><span>Aros de Calamar</span></div>
+          <div class="catalog-item" data-cat="mariscos"><img src="images/mariscos/camarones_pelados.png" alt="Camarones Pelados" loading="lazy"><span>Camarones</span></div>
+          <div class="catalog-item" data-cat="mariscos"><img src="images/mariscos/kanikama.png" alt="Kanikama" loading="lazy"><span>Kanikama</span></div>
+          <div class="catalog-item" data-cat="mariscos"><img src="images/mariscos/langostinos_pelados.png" alt="Langostinos Pelados" loading="lazy"><span>Langostinos</span></div>
+          <div class="catalog-item" data-cat="mariscos"><img src="images/mariscos/mix_de_mariscos.png" alt="Mix de Mariscos" loading="lazy"><span>Mix de Mariscos</span></div>
+          <!-- Productos Propios -->
+          <div class="catalog-item" data-cat="propios"><img src="images/hamburguesas.jpeg" alt="Hamburguesas de Pollo" loading="lazy"><span>Hamburguesas</span></div>
+          <div class="catalog-item" data-cat="propios"><img src="images/medallones.jpeg" alt="Medallones de Pollo" loading="lazy"><span>Medallones</span></div>
+          <div class="catalog-item" data-cat="propios"><img src="images/bastoncitos.jpg" alt="Bastoncitos de Queso" loading="lazy"><span>Bastoncitos</span></div>
+          <div class="catalog-item" data-cat="propios"><img src="images/crispy_chicken.jpg" alt="Crispy Chicken" loading="lazy"><span>Crispy Chicken</span></div>
+          <div class="catalog-item" data-cat="propios"><img src="images/arrollados.jpeg" alt="Arrollados" loading="lazy"><span>Arrollados</span></div>
+          <div class="catalog-item" data-cat="propios"><img src="images/nuggets.png" alt="Nuggets de Pollo" loading="lazy"><span>Nuggets</span></div>
+          <!-- Precocidos -->
+          <div class="catalog-item" data-cat="precocidos"><img src="images/congelados/ricosaurios.png" alt="Ricosaurios" loading="lazy"><span>Ricosaurios</span></div>
+          <div class="catalog-item" data-cat="precocidos"><img src="images/congelados/fingers.jpg" alt="Fingers" loading="lazy"><span>Fingers</span></div>
+          <div class="catalog-item" data-cat="precocidos"><img src="images/congelados/filet.png" alt="Filet Ya Cocido" loading="lazy"><span>Filet Ya Cocido</span></div>
+          <div class="catalog-item" data-cat="precocidos"><img src="images/congelados/patitas.jpg" alt="Patitas" loading="lazy"><span>Patitas</span></div>
+          <div class="catalog-item" data-cat="precocidos"><img src="images/congelados/bocaditoBrocoli.jpg" alt="Bocaditos de Brócoli" loading="lazy"><span>Boc. de Brócoli</span></div>
+          <div class="catalog-item" data-cat="precocidos"><img src="images/congelados/pechugasRebosadas.png" alt="Supremas Rebozadas" loading="lazy"><span>Sup. Rebozadas</span></div>
+          <div class="catalog-item" data-cat="precocidos"><img src="images/congelados/bocaditosEspinaca.png" alt="Bocaditos de Espinaca" loading="lazy"><span>Boc. de Espinaca</span></div>
+          <div class="catalog-item" data-cat="precocidos"><img src="images/medallonesMin.png" alt="Medallones de Merluza" loading="lazy"><span>Med. de Merluza</span></div>
+          <!-- Papas -->
+          <div class="catalog-item" data-cat="papas"><img src="images/congelados/papasBaston.png" alt="Papas Bastón" loading="lazy"><span>Papas Bastón</span></div>
+          <div class="catalog-item" data-cat="papas"><img src="images/congelados/papasCaritas.png" alt="Papas Caritas" loading="lazy"><span>Papas Caritas</span></div>
+          <div class="catalog-item" data-cat="papas"><img src="images/congelados/papasCrinckle.png" alt="Papas Crinckle" loading="lazy"><span>Papas Crinckle</span></div>
+          <div class="catalog-item" data-cat="papas"><img src="images/congelados/papasNoiset.png" alt="Papas Noisette" loading="lazy"><span>Papas Noisette</span></div>
+          <!-- Verduras -->
+          <div class="catalog-item" data-cat="verduras"><img src="images/congelados/brocoli.png" alt="Brócoli" loading="lazy"><span>Brócoli</span></div>
+          <div class="catalog-item" data-cat="verduras"><img src="images/congelados/choclo.png" alt="Choclo" loading="lazy"><span>Choclo</span></div>
+          <div class="catalog-item" data-cat="verduras"><img src="images/congelados/espinaca.png" alt="Espinaca" loading="lazy"><span>Espinaca</span></div>
+          <div class="catalog-item" data-cat="verduras"><img src="images/congelados/jardinera.png" alt="Jardinera" loading="lazy"><span>Jardinera</span></div>
+          <div class="catalog-item" data-cat="verduras"><img src="images/cebolla.png" alt="Cebollas" loading="lazy"><span>Cebollas</span></div>
+          <div class="catalog-item" data-cat="verduras"><img src="images/morron.png" alt="Morrón" loading="lazy"><span>Morrón</span></div>
+          <div class="catalog-item" data-cat="verduras"><img src="images/arvejas.png" alt="Arvejas" loading="lazy"><span>Arvejas</span></div>
+          <!-- Veggie -->
+          <div class="catalog-item" data-cat="veggie"><img src="images/calabaza.png" alt="Medallones Garbanzos y Calabaza" loading="lazy"><span>Med. Garbanzos</span></div>
+          <div class="catalog-item" data-cat="veggie"><img src="images/garbanzos.png" alt="Nuggets de Garbanzos" loading="lazy"><span>Nug. Garbanzos</span></div>
+          <div class="catalog-item" data-cat="veggie"><img src="images/negros.png" alt="Medallones Porotos Negros" loading="lazy"><span>Med. Porotos</span></div>
+          <div class="catalog-item" data-cat="veggie"><img src="images/quinoa.png" alt="Nuggets de Quinoa" loading="lazy"><span>Nug. Quinoa</span></div>
+          <div class="catalog-item" data-cat="veggie"><img src="images/tomates.png" alt="Medallones de Quinoa" loading="lazy"><span>Med. Quinoa</span></div>
+          <!-- Quesos -->
+          <div class="catalog-item" data-cat="quesos"><img src="images/quesos/cheddar.png" alt="Cheddar" loading="lazy"><span>Cheddar</span></div>
+          <div class="catalog-item" data-cat="quesos"><img src="images/quesos/cremoso.png" alt="Cremoso" loading="lazy"><span>Cremoso</span></div>
+          <div class="catalog-item" data-cat="quesos"><img src="images/quesos/mozzarella_cilindro.png" alt="Mozzarella Cilindro" loading="lazy"><span>Mozzarella</span></div>
+          <div class="catalog-item" data-cat="quesos"><img src="images/quesos/por_salut.png" alt="Por Salut" loading="lazy"><span>Por Salut</span></div>
+          <div class="catalog-item" data-cat="quesos"><img src="images/quesos/reggianito.png" alt="Reggianito" loading="lazy"><span>Reggianito</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SUCURSALES ========== -->
+  <section class="section" id="sucursales">
+    <div class="container">
+      <div class="section-header anim">
+        <span class="section-tag">Estamos cerca tuyo</span>
+        <h2 class="section-title">Nuestras Sucursales</h2>
+        <p class="section-desc">+29 locales en La Plata, Berisso, Ensenada, Quilmes y alrededores</p>
+      </div>
+
+      <!-- Nearest branch banner -->
+      <div class="nearest-banner anim" id="nearestBanner">
+        <button class="nearest-btn" id="nearestBtn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Encontrar mi Pim Pollo mas cercano
+        </button>
+        <div class="nearest-result" id="nearestResult" style="display:none">
+          <div class="nearest-pin">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--primary)" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          </div>
+          <div class="nearest-info">
+            <span class="nearest-label">Tu Pim Pollo mas cercano</span>
+            <h3 id="nearestName">--</h3>
+            <p id="nearestAddr">--</p>
+            <p class="nearest-hours" id="nearestHrs">--</p>
+          </div>
+          <div class="nearest-distance">
+            <span class="nearest-km" id="nearestKm">--</span>
+            <span class="nearest-unit">km</span>
+            <span class="nearest-time" id="nearestTime">--</span>
+          </div>
+          <a class="nearest-go" id="nearestGo" href="#" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Ir
+          </a>
+        </div>
+      </div>
+
+      <!-- Mapa interactivo -->
+      <div class="map-container anim" id="mapContainer">
+        <div id="map" style="width:100%;height:500px;z-index:1"></div>
+      </div>
+
+      <div class="branches-filter anim">
+        <input type="text" class="branch-search" id="branchSearch" placeholder="Buscar sucursal por nombre o direccion...">
+      </div>
+
+      <div class="branches-grid" id="branchesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== RECETAS ========== -->
+  <section class="section section--alt" id="recetas">
+    <div class="container">
+      <div class="section-header anim">
+        <span class="section-tag">Inspirate en la cocina</span>
+        <h2 class="section-title">Recetas</h2>
+        <p class="section-desc">Ideas para acompañar con productos Pim Pollo</p>
+      </div>
+      <div class="recipes-grid">
+        <article class="recipe-card anim" data-recipe>
+          <div class="recipe-img"><img src="images/recetas/bondiola.jpg" alt="Bondiola con vegetales" loading="lazy"></div>
+          <div class="recipe-body">
+            <h3>Bondiola con vegetales</h3>
+            <p class="recipe-tag">Acompañar con productos Pim Pollo</p>
+            <span class="recipe-toggle">Ver receta</span>
+          </div>
+          <div class="recipe-detail">
+            <div class="recipe-col">
+              <h4>Ingredientes</h4>
+              <ul><li>1 kg Bondiola</li><li>1 cebolla</li><li>½ morrón rojo, verde y amarillo</li><li>1 puerro</li><li>1 cebolla de verdeo</li><li>Caldo de verduras (1.5 lts)</li></ul>
+            </div>
+            <div class="recipe-col">
+              <h4>Preparación</h4>
+              <ol><li>Sellar la bondiola en sartén caliente con aceite de oliva, 5 min de cada lado.</li><li>En olla, agregar cebolla, morrones, puerro y verdeo cortados en juliana junto con la bondiola.</li><li>Cubrir con caldo, tapar y cocinar 3 horas a fuego bajo.</li><li>Controlar el líquido y agregar caldo para mantener la carne semi cubierta.</li></ol>
+            </div>
+          </div>
+        </article>
+        <article class="recipe-card anim" data-recipe>
+          <div class="recipe-img"><img src="images/recetas/cremaPescado.jpg" alt="Pastel de pescado cremoso" loading="lazy"></div>
+          <div class="recipe-body">
+            <h3>Pastel de pescado cremoso</h3>
+            <p class="recipe-tag">Acompañar con productos Pim Pollo</p>
+            <span class="recipe-toggle">Ver receta</span>
+          </div>
+          <div class="recipe-detail">
+            <div class="recipe-col">
+              <h4>Ingredientes</h4>
+              <ul><li>300 gr papas</li><li>400 gr merluza fresca</li><li>250 gr mozzarella</li><li>1 atado espinaca o acelga</li><li>Leche descremada c/n</li><li>3 cdas maicena</li><li>Sal, pimienta blanca, clavo de olor</li></ul>
+            </div>
+            <div class="recipe-col">
+              <h4>Preparación</h4>
+              <ol><li>Lavar papas, cortar en cubos medianos con cáscara y hervir 10 min.</li><li>Cocinar el pescado en olla cubierto con leche a fuego bajo 5 min. Condimentar.</li><li>En fuente de horno: pescado, espinaca cruda encima, cubos de papa.</li><li>Calentar la leche restante, agregar maicena para hacer salsa blanca.</li><li>Cubrir con la salsa, mozzarella rallada y gratinar 15-20 min.</li></ol>
+            </div>
+          </div>
+        </article>
+        <article class="recipe-card anim" data-recipe>
+          <div class="recipe-img"><img src="images/recetas/empanadas.jpg" alt="Empanadas de cerdo agridulces" loading="lazy"></div>
+          <div class="recipe-body">
+            <h3>Empanadas de cerdo agridulces</h3>
+            <p class="recipe-tag">Acompañar con productos Pim Pollo</p>
+            <span class="recipe-toggle">Ver receta</span>
+          </div>
+          <div class="recipe-detail">
+            <div class="recipe-col">
+              <h4>Ingredientes</h4>
+              <ul><li>12 tapas de empanada</li><li>500 gr cerdo (costilla o bondiola)</li><li>1 cebolla</li><li>1 cebolla de verdeo</li><li>50 gr ají amarillo</li><li>Ajo fresco, pimentón, pimienta, sal</li><li>Aceite de oliva</li></ul>
+            </div>
+            <div class="recipe-col">
+              <h4>Preparación</h4>
+              <ol><li>Saltear cebolla, verdeo, ají y ajo picado en aceite de oliva. Condimentar.</li><li>Retirar las verduras y cocinar el cerdo cortado en cubos en la misma sartén.</li><li>Agregar jugo de una naranja exprimida.</li><li>Unir con las verduras y dejar enfriar.</li><li>Rellenar las tapas y hornear a temperatura media 20 min.</li></ol>
+            </div>
+          </div>
+        </article>
+        <article class="recipe-card anim" data-recipe>
+          <div class="recipe-img"><img src="images/recetas/wokdepollo.jpg" alt="Wok de pollo y vegetales" loading="lazy"></div>
+          <div class="recipe-body">
+            <h3>Wok de pollo y vegetales</h3>
+            <p class="recipe-tag">Acompañar con productos Pim Pollo</p>
+            <span class="recipe-toggle">Ver receta</span>
+          </div>
+          <div class="recipe-detail">
+            <div class="recipe-col">
+              <h4>Ingredientes</h4>
+              <ul><li>2 pechugas de pollo</li><li>1 cebolla</li><li>½ morrón rojo</li><li>1 puerro</li><li>2 zanahorias</li><li>½ calabaza anco</li><li>Sal, ajo, limón</li></ul>
+            </div>
+            <div class="recipe-col">
+              <h4>Preparación</h4>
+              <ol><li>En wok, sellar pechuga cortada en tiras 5 min. Retirar y reservar.</li><li>En el mismo wok, saltear cebolla, morrón, puerro, zanahoria y calabaza en cubos.</li><li>Agregar el pollo reservado para terminar la cocción.</li><li>Condimentar con sal, ajo fresco, jugo de 1 limón y ralladura de ½ limón.</li><li>Servir con arroz yamaní o blanco.</li></ol>
+            </div>
+          </div>
+        </article>
+        <article class="recipe-card anim" data-recipe>
+          <div class="recipe-img"><img src="images/recetas/fajitasPollo.jpg" alt="Fajitas de pollo" loading="lazy"></div>
+          <div class="recipe-body">
+            <h3>Fajitas de pollo</h3>
+            <p class="recipe-tag">Acompañar con productos Pim Pollo</p>
+            <span class="recipe-toggle">Ver receta</span>
+          </div>
+          <div class="recipe-detail">
+            <div class="recipe-col">
+              <h4>Ingredientes</h4>
+              <ul><li>300 gr harina integral</li><li>50 ml aceite neutro</li><li>1 pechuga o pata y muslo</li><li>1 cebolla, 1 zanahoria</li><li>1 zucchini, 1 berenjena</li><li>Ajo, pimienta, orégano, perejil</li></ul>
+            </div>
+            <div class="recipe-col">
+              <h4>Preparación</h4>
+              <ol><li>Relleno: saltear verduras en wok con aceite, agregar pollo en tiras condimentado.</li><li>Tortillas: mezclar harina integral con aceite y sal, agregar agua de a poco amasando.</li><li>Dejar la masa en heladera 20 min.</li><li>Dividir en 10 bollos, estirar a tamaño de palma.</li><li>Cocinar cada lado en sartén caliente con 1 cdta de aceite.</li><li>Rellenar las tortillas con el pollo y vegetales.</li></ol>
+            </div>
+          </div>
+        </article>
+        <article class="recipe-card anim" data-recipe>
+          <div class="recipe-img"><img src="images/recetas/pizza.jpg" alt="Pizza de pollo" loading="lazy"></div>
+          <div class="recipe-body">
+            <h3>Pizza de pollo</h3>
+            <p class="recipe-tag">Acompañar con productos Pim Pollo</p>
+            <span class="recipe-toggle">Ver receta</span>
+          </div>
+          <div class="recipe-detail">
+            <div class="recipe-col">
+              <h4>Ingredientes</h4>
+              <ul><li>1 pechuga de pollo cruda</li><li>150 gr queso fresco</li><li>1 tomate</li><li>Albahaca fresca</li><li>Pimienta, ajo ahumado, sal</li><li>1 cda aceite de oliva</li></ul>
+            </div>
+            <div class="recipe-col">
+              <h4>Preparación</h4>
+              <ol><li>Procesar la pechuga cruda y condimentar con sal, pimienta y ajo ahumado.</li><li>Colocar en placa aceitada o con papel manteca, estirar dando forma de pizza (1 cm de grosor).</li><li>Hornear brevemente para sellar la base.</li><li>Agregar queso fresco, rodajas de tomate y albahaca fresca.</li><li>Terminar con un hilo de aceite de oliva.</li></ol>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AYUDA SOCIAL ========== -->
+  <section class="section" id="ayuda">
+    <div class="container">
+      <div class="social-block anim">
+        <div class="social-logo">
+          <img src="images/miniLogo.png" alt="Fundación Conectados con la Necesidad">
+        </div>
+        <span class="section-tag">Comprometidos con la comunidad</span>
+        <h2 class="section-title">Ayuda Social</h2>
+        <h3 class="social-foundation">Conectados con la Necesidad</h3>
+        <p>Apoyamos a la Fundación "Conectados con la Necesidad" y unimos nuestros esfuerzos donando alimentos frescos a comedores de niños en La Plata y alrededores.</p>
+        <p class="social-slogan">Creemos que juntos podemos!</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/conectadosconlanecesidad/" target="_blank" rel="noopener" class="btn btn-social"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</a>
+          <a href="https://www.instagram.com/conectadosconlanecesidad/" target="_blank" rel="noopener" class="btn btn-social"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg> Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TARJETA +70 ========== -->
+  <section class="section section--dark" id="tarjeta">
+    <div class="container">
+      <div class="tarjeta-grid anim">
+        <div class="tarjeta-left">
+          <span class="tarjeta-tag">Beneficio exclusivo</span>
+          <h2 class="section-title">Tarjeta +70</h2>
+          <p class="tarjeta-discount">10% de descuento en el total de tu compra</p>
+          <ul class="tarjeta-list">
+            <li>Para mayores de 70 años</li>
+            <li>Solicitala en cualquier sucursal</li>
+            <li>Presentar DNI al momento de la solicitud</li>
+            <li>Retirás tu tarjeta en el acto</li>
+            <li>Uso personal e intransferible</li>
+            <li>Limitado a 2.000 tarjetas</li>
+          </ul>
+          <p class="tarjeta-excl">Excluye promos "Viernes Web" y "Solo x Hoy". No acumulable con otros programas.</p>
+          <a href="#sucursales" class="btn btn-primary">Encontrá tu sucursal</a>
+        </div>
+        <div class="tarjeta-right">
+          <img src="images/tarjeta.png" alt="Tarjeta +70 Pim Pollo" class="tarjeta-img" loading="lazy">
+          <img src="images/abuelos.png" alt="Adultos mayores" class="tarjeta-abuelos" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACTO ========== -->
+  <section class="section" id="contacto">
+    <div class="container">
+      <div class="section-header anim">
+        <span class="section-tag">Escribinos</span>
+        <h2 class="section-title">Contacto</h2>
+      </div>
+      <div class="contact-grid anim">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group"><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" required></div>
+            <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
+          </div>
+          <div class="form-group"><label for="asunto">Asunto</label><input type="text" id="asunto" name="asunto" required></div>
+          <div class="form-group"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="5" required></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block">Enviar</button>
+        </form>
+        <div class="contact-sidebar">
+          <div class="contact-info-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><h4>Cobertura</h4><p>La Plata, Berisso, Ensenada, Gonnet, City Bell, Los Hornos, Quilmes y más</p></div>
+          </div>
+          <div class="contact-info-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div><h4>Horarios</h4><p>Lunes a Sábado<br>08:30 a 20:30 hs</p></div>
+          </div>
+          <div class="contact-info-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <div>
+              <h4>Redes Sociales</h4>
+              <a href="https://es-la.facebook.com/pimpolloweb/" target="_blank" rel="noopener">/pimpolloweb</a><br>
+              <a href="https://www.instagram.com/pimpolloweb/" target="_blank" rel="noopener">@pimpolloweb</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RECIPE MODAL ========== -->
+  <div class="modal-overlay" id="recipeModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-hero">
+        <img id="modalImg" src="" alt="">
+        <div class="modal-hero-title" id="modalTitle"></div>
+      </div>
+      <div class="modal-content" id="modalContent"></div>
+      <div class="modal-footer"><p>Acompañar con productos Pim Pollo</p></div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <img src="images/logoP.png" alt="Pim Pollo" class="footer-logo">
+        <p>Productos frescos y de calidad para toda la familia desde 2003.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="#hero">Inicio</a><a href="#nosotros">Nosotros</a><a href="#productos">Productos</a><a href="#sucursales">Sucursales</a><a href="#contacto">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Más</h4>
+        <a href="#recetas">Recetas</a><a href="#ayuda">Ayuda Social</a><a href="#tarjeta">Tarjeta +70</a>
+      </div>
+      <div class="footer-col">
+        <h4>Seguinos</h4>
+        <div class="footer-social">
+          <a href="https://es-la.facebook.com/pimpolloweb/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="https://www.instagram.com/pimpolloweb/?hl=es-la" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>&copy; 2024 Pim Pollo. Todos los derechos reservados.</p></div></div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Scroll header
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 60));
+
+    // Mobile menu
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+    toggle.addEventListener('click', () => { toggle.classList.toggle('active'); nav.classList.toggle('open'); });
+    nav.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => { toggle.classList.remove('active'); nav.classList.remove('open'); }));
+
+    // Active nav on scroll
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      const y = scrollY + 120;
+      sections.forEach(s => {
+        const link = nav.querySelector(`a[href="#${s.id}"]`);
+        if (link) link.classList.toggle('active', y >= s.offsetTop && y < s.offsetTop + s.offsetHeight);
+      });
+    });
+
+    // ===== CAROUSEL =====
+    const slides = document.querySelectorAll('.slide');
+    const cdots = document.querySelectorAll('.cd');
+    const carBar = document.getElementById('carBar');
+    const INTERVAL = 6000;
+    let cur = 0, cTimer, cStart;
+
+    function goSlide(i) {
+      slides[cur].classList.remove('active');
+      cdots[cur].classList.remove('active');
+      cur = (i + slides.length) % slides.length;
+      slides[cur].classList.add('active');
+      cdots[cur].classList.add('active');
+      startBar();
+    }
+    function startBar() {
+      cStart = Date.now();
+      carBar.style.transition = 'none';
+      carBar.style.width = '0%';
+      requestAnimationFrame(() => { carBar.style.transition = `width ${INTERVAL}ms linear`; carBar.style.width = '100%'; });
+      clearTimeout(cTimer);
+      cTimer = setTimeout(() => goSlide(cur + 1), INTERVAL);
+    }
+
+    cdots.forEach(d => d.addEventListener('click', () => goSlide(+d.dataset.s)));
+    document.getElementById('carPrev').addEventListener('click', () => goSlide(cur - 1));
+    document.getElementById('carNext').addEventListener('click', () => goSlide(cur + 1));
+
+    const carEl = document.getElementById('carousel');
+    carEl.addEventListener('mouseenter', () => clearTimeout(cTimer));
+    carEl.addEventListener('mouseleave', () => { const r = Math.max(INTERVAL - (Date.now() - cStart), 500); cTimer = setTimeout(() => goSlide(cur + 1), r); });
+
+    let tx = 0;
+    carEl.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+    carEl.addEventListener('touchend', e => { const d = tx - e.changedTouches[0].clientX; if (Math.abs(d) > 50) goSlide(cur + (d > 0 ? 1 : -1)); });
+
+    startBar();
+
+    // ===== BRANCHES DATA =====
+    const BRANCHES = [
+      {name:"Ringuelet",addr:"511 nº1563 esquina 10",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.8862,lng:-57.9964,map:"https://www.google.com.ar/maps/place/Calle+511+%26+Calle+10,+B1897+Ringuelet,+Buenos+Aires"},
+      {name:"Tolosa",addr:"7 nº1021 e/ 521 y 522",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.8913,lng:-57.9814,map:"https://www.google.com.ar/maps/place/Av.+7+%26+Calle+521,+Tolosa,+Buenos+Aires"},
+      {name:"Gonnet",addr:"13 nº3459 e/ 500 y 501",hrs:"Lun a Sab 08:30-20:30",lat:-34.8799,lng:-58.0095,map:"https://www.google.com.ar/maps/place/Calle+501+%26+Calle+13,+B1897+Gonnet,+Buenos+Aires"},
+      {name:"City Bell",addr:"500 nº2994 esquina 25",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.8919,lng:-58.0220,map:"https://www.google.com.ar/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"Los Hornos",addr:"10 & 57 nº1202",hrs:"Lun a Sab 08:30-20:30",lat:-34.9213,lng:-57.9476,map:"https://www.google.com.ar/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"Ensenada",addr:"Plaza España nº82",hrs:"Lun a Sab 08:30-20:30",lat:-34.9264,lng:-57.9353,map:"https://www.google.com.ar/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"Etcheverry",addr:"503 nº2124 e/ 16 y 17",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.8849,lng:-58.0111,map:"https://www.google.com.ar/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"Berisso - Diag. 75",addr:"Diagonal 75 nº298 esq. 17",hrs:"Lun a Sab 08:30-20:30",lat:-34.8849,lng:-58.0199,map:"https://www.google.com.ar/maps/search/Pollajer%C3%ADa+-+Pim+Pollo+dia+75"},
+      {name:"Quilmes",addr:"Diagonal 79 nº71 e/ 65 y 66",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.9146,lng:-57.9239,map:"https://www.google.com/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"La Plata - 467 y 30",addr:"467 nº3492 esquina 30",hrs:"Lun a Sab 08:30-20:30",lat:-34.8881,lng:-58.0623,map:"https://www.google.com/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"La Plata - 462 y 21",addr:"462 nº1465 e/ 21A y 21C",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.8768,lng:-58.0615,map:"https://www.google.com/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"La Plata - 40 y 18",addr:"40 nº405 esquina 18",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.9178,lng:-57.9711,map:"https://www.google.com/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"La Plata - Diag. 79",addr:"Diagonal 79 nº883 e/ 4 y 57",hrs:"Lun a Sab 08:30-20:30",lat:-34.9155,lng:-57.9420,map:"https://www.google.com.ar/maps/place/Calle+4+%26+Diagonal+79,+B1904+La+Plata"},
+      {name:"La Plata - 13 y 42",addr:"13 y 42 nº498",hrs:"Lun a Sab 08:30-20:30",lat:-34.9102,lng:-57.9486,map:"https://www.google.com/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"La Plata - 60 e/ 5 y 6",addr:"60 nº546 e/ 5 y 6",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.9199,lng:-57.9403,map:"https://www.google.com.ar/maps/place/Av.+60+546,+B1904+La+Plata"},
+      {name:"La Plata - 20 y 60",addr:"20 y 60 nº1249",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.9329,lng:-57.9550,map:"https://www.google.com/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"La Plata - 35 esq 28",addr:"35 nº1649 esq 28",hrs:"Lun a Sab 08:30-20:30",lat:-34.9226,lng:-57.9892,map:"https://www.google.com/maps/search/35+n%C2%BA+1649+esq+28+-+La+Plata"},
+      {name:"La Plata - Diag. 80",addr:"Diagonal 80 nº888",hrs:"Lun a Sab 08:30-20:30",lat:-34.9102,lng:-57.9487,map:"https://www.google.com/maps/place/Pim+Pollo"},
+      {name:"La Plata - 7 y 38",addr:"7 y 38",hrs:"Lun a Sab 08:30-20:30",lat:-34.9050,lng:-57.9626,map:"https://www.google.com.ar/maps/place/Pollajeria+-+Pim+Pollo"},
+      {name:"La Plata - 12 y 65",addr:"12 y 65",hrs:"Lun a Sab 08:30-20:30",lat:-34.9298,lng:-57.9409,map:"https://www.google.com/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"La Plata - 137 e/ 60",addr:"137 e/ 60 y 61",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.9500,lng:-57.9724,map:"https://www.google.com/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"City Bell - Centenario",addr:"Camino Centenario y 461 f",hrs:"Lun a Sab 08:30-20:30",lat:-34.8632,lng:-58.0531,map:"https://www.google.com/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"La Plata - 51 esq 21",addr:"51 esq 21",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.9284,lng:-57.9637,map:"https://www.google.com.ar/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"Quilmes - 44 e/ 149",addr:"44 Nº2707 e/ 149 y 150",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.9505,lng:-57.9993,map:"https://www.google.com.ar/maps/place/Pollajer%C3%ADa+-+Pim+Pollo"},
+      {name:"Ensenada - Cestino",addr:"Av. H. Cestino esq. Av. Bossinga",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.8612,lng:-57.9005,map:"https://goo.gl/maps/GvUq4YXqFeLxwe2S9"},
+      {name:"Berisso - 66 esq 28",addr:"66 esq. 28",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.8720,lng:-57.8860,map:"https://goo.gl/maps/XMFTpgeXwL1V59un6"},
+      {name:"Etcheverry - 44 y 223",addr:"44 y 223",hrs:"Lun a Sab 08:30-20:30",lat:-34.9250,lng:-58.0650,map:"https://maps.app.goo.gl/uVNmkZZmdFpy1qRh7"},
+      {name:"Berisso - Montevideo",addr:"Av. Montevideo y 14",hrs:"Lun a Sab 08:30-13:00 / 17:00-20:30",lat:-34.8662,lng:-57.8885,map:"https://maps.app.goo.gl/fku8YTjwDkeEmsV17"},
+      {name:"Quilmes - Alem",addr:"L. N. Alem y Alte. Brown",hrs:"Lun a Vie 08:30-20:30",lat:-34.7230,lng:-58.2530,map:"https://g.co/kgs/F9yYX4t"}
+    ];
+
+    // Render branch cards
+    const grid = document.getElementById('branchesGrid');
+    BRANCHES.forEach(b => {
+      const search = (b.name + ' ' + b.addr).toLowerCase();
+      grid.innerHTML += `<div class="branch-card anim" data-name="${search}" data-lat="${b.lat}" data-lng="${b.lng}"><div class="branch-dot"></div><div><h4>${b.name}</h4><p class="branch-addr">${b.addr}</p><p class="branch-hrs">${b.hrs}</p><a href="${b.map}" target="_blank" rel="noopener" class="branch-map">Ver en mapa &rarr;</a></div><span class="branch-dist" style="display:none"></span></div>`;
+    });
+
+    // ===== LEAFLET MAP =====
+    const pimIcon = L.icon({
+      iconUrl:'images/logoP.png',
+      iconSize:[36,36],
+      iconAnchor:[18,36],
+      popupAnchor:[0,-38]
+    });
+
+    const map = L.map('map').setView([-34.92, -57.95], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      attribution:'&copy; OpenStreetMap'
+    }).addTo(map);
+
+    BRANCHES.forEach(b => {
+      L.marker([b.lat, b.lng], {icon: pimIcon}).addTo(map)
+        .bindPopup(`<strong style="font-size:14px">Pim Pollo ${b.name}</strong><br>${b.addr}<br><span style="color:#666;font-size:12px">${b.hrs}</span><br><a href="${b.map}" target="_blank" style="color:#ffc107;font-weight:700">Abrir en Google Maps</a>`);
+    });
+
+    let routeLayer = null;
+    let userMarker = null;
+
+    function showRoute(uLat, uLng, branch) {
+      if (routeLayer) map.removeLayer(routeLayer);
+      if (userMarker) map.removeLayer(userMarker);
+
+      const userIcon = L.divIcon({
+        className:'user-marker',
+        html:'<div style="background:#4285F4;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px rgba(66,133,244,.3),0 2px 6px rgba(0,0,0,.3)"></div>',
+        iconSize:[18,18],iconAnchor:[9,9]
+      });
+
+      userMarker = L.marker([uLat, uLng], {icon: userIcon}).addTo(map)
+        .bindPopup('<strong>Tu ubicacion</strong>').openPopup();
+
+      // Fetch route from OSRM
+      fetch(`https://router.project-osrm.org/route/v1/foot/${uLng},${uLat};${branch.lng},${branch.lat}?overview=full&geometries=geojson`)
+        .then(r => r.json())
+        .then(data => {
+          if (data.routes && data.routes.length) {
+            const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+            routeLayer = L.polyline(coords, {color:'#ffc107', weight:5, opacity:.9, dashArray:'10,6'}).addTo(map);
+            const group = L.featureGroup([userMarker, routeLayer, ...map.eachLayer ? [] : []]);
+            map.fitBounds(L.latLngBounds([uLat,uLng],[branch.lat,branch.lng]).pad(0.3));
+
+            // Highlight nearest marker
+            L.circleMarker([branch.lat, branch.lng], {radius:22, color:'#ffc107', fillColor:'#ffc107', fillOpacity:0.2, weight:2}).addTo(map);
+          } else {
+            // Fallback: straight line
+            routeLayer = L.polyline([[uLat,uLng],[branch.lat,branch.lng]], {color:'#ffc107',weight:4,dashArray:'8,8'}).addTo(map);
+            map.fitBounds([[uLat,uLng],[branch.lat,branch.lng]], {padding:[60,60]});
+          }
+        })
+        .catch(() => {
+          routeLayer = L.polyline([[uLat,uLng],[branch.lat,branch.lng]], {color:'#ffc107',weight:4,dashArray:'8,8'}).addTo(map);
+          map.fitBounds([[uLat,uLng],[branch.lat,branch.lng]], {padding:[60,60]});
+        });
+    }
+
+    // Haversine distance
+    function haversine(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLng = (lng2 - lng1) * Math.PI / 180;
+      const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    }
+
+    // Geolocation
+    document.getElementById('nearestBtn').addEventListener('click', function() {
+      this.textContent = 'Buscando tu ubicacion...';
+      this.disabled = true;
+      if (!navigator.geolocation) { this.textContent = 'Tu navegador no soporta geolocalizacion'; return; }
+
+      navigator.geolocation.getCurrentPosition(pos => {
+        const uLat = pos.coords.latitude, uLng = pos.coords.longitude;
+
+        // Calculate distances
+        const withDist = BRANCHES.map((b, i) => ({...b, i, dist: haversine(uLat, uLng, b.lat, b.lng)}));
+        withDist.sort((a, b) => a.dist - b.dist);
+        const nearest = withDist[0];
+
+        // Show nearest banner
+        document.getElementById('nearestBtn').style.display = 'none';
+        const result = document.getElementById('nearestResult');
+        result.style.display = 'flex';
+        document.getElementById('nearestName').textContent = nearest.name;
+        document.getElementById('nearestAddr').textContent = nearest.addr;
+        document.getElementById('nearestHrs').textContent = nearest.hrs;
+        document.getElementById('nearestKm').textContent = nearest.dist.toFixed(1);
+        document.getElementById('nearestTime').textContent = Math.round(nearest.dist / 0.5) + ' min caminando';
+        document.getElementById('nearestGo').href = `https://www.google.com/maps/dir/?api=1&destination=${nearest.lat},${nearest.lng}`;
+
+        // Show route on map
+        showRoute(uLat, uLng, nearest);
+        document.getElementById('mapContainer').scrollIntoView({behavior:'smooth',block:'center'});
+
+        // Update cards with distance badges & reorder
+        const cards = document.querySelectorAll('.branch-card');
+        withDist.forEach((b, rank) => {
+          const card = cards[b.i];
+          const badge = card.querySelector('.branch-dist');
+          badge.style.display = '';
+          badge.textContent = b.dist.toFixed(1) + ' km';
+          card.style.order = rank;
+          if (rank === 0) card.classList.add('branch-card--nearest');
+        });
+      }, () => {
+        this.textContent = 'No se pudo obtener tu ubicacion. Intenta de nuevo.';
+        this.disabled = false;
+      }, {enableHighAccuracy: true, timeout: 10000});
+    });
+
+    // ===== PRODUCT FILTER =====
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const catalogItems = document.querySelectorAll('.catalog-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        catalogItems.forEach((item, i) => {
+          const show = filter === 'all' || item.dataset.cat === filter;
+          item.style.display = show ? '' : 'none';
+          if (show) {
+            item.style.opacity = 0;
+            item.style.transform = 'translateY(12px)';
+            setTimeout(() => { item.style.opacity = 1; item.style.transform = 'none'; }, i * 30);
+          }
+        });
+      });
+    });
+
+    // Branch search
+    document.getElementById('branchSearch').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('.branch-card').forEach(c => {
+        c.style.display = c.dataset.name.includes(q) ? '' : 'none';
+      });
+    });
+
+    // Scroll animations
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.anim').forEach(el => obs.observe(el));
+
+    // ===== RECIPE MODAL =====
+    const modal = document.getElementById('recipeModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+
+    document.querySelectorAll('[data-recipe]').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('.recipe-img img');
+        const title = card.querySelector('h3').textContent;
+        const detail = card.querySelector('.recipe-detail');
+
+        modalImg.src = img.src;
+        modalImg.alt = title;
+        modalTitle.textContent = title;
+        modalContent.innerHTML = detail.innerHTML;
+
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Form
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Gracias por tu mensaje. Te responderemos a la brevedad.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
